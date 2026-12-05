@@ -35,6 +35,8 @@ This runbook documents the deployment, rebrand alignment, and reveal-day cutover
 | CNAME | @    | `<production-target>.pages.dev`      | Auto | Proxied (Cloudflare)|
 | CNAME | www  | `polylancezenith.com`                | Auto | Proxied             |
 
+- The repo deploys this host as a Cloudflare Worker with static assets (`wrangler.jsonc`), so attaching `polylancezenith.com` as a Worker custom domain replaces the CNAME rows above.
+- Add a Cloudflare Redirect Rule `www.polylancezenith.com/*` -> `https://polylancezenith.com/${1}` (301). SEO.md requires www -> apex, and the Worker does not do it.
 - Ensure SSL/TLS encryption mode is set to **Full (strict)**.
 - Verify HSTS, valid certificates, and zero certificate mismatch warnings.
 
@@ -104,14 +106,6 @@ Otherwise, switch `polylance.codes` to a permanent 301 redirect rule to pass all
 /*    https://polylancezenith.com/:splat   301!
 ```
 
-#### Via Nginx:
-Replace the 503 block with:
-```nginx
-location / {
-    return 301 https://polylancezenith.com$request_uri;
-}
-```
-Reload nginx: `nginx -s reload`.
 
 ---
 
