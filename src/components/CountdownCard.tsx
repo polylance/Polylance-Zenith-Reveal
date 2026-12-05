@@ -172,7 +172,7 @@ export const CountdownCard: React.FC<CountdownCardProps> = ({ variant = 'hero' }
           <div className="mt-5">
             <a
               href={NEW_ORIGIN}
-              className="btn-pill-secondary magnetic-btn inline-flex items-center gap-2 text-sm font-bold shadow-md"
+              className="btn-pill-secondary magnetic-btn inline-flex items-center gap-2 px-6 py-3 text-sm font-bold shadow-md"
             >
               <span>Enter the new PolyLance Zenith</span>
               <ArrowRight className="w-4 h-4 text-[#0047AB]" />

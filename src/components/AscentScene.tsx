@@ -41,10 +41,11 @@ const LIGHTNING_BOLTS: string[] = [
  * update ONLY the sun / eclipse position without re-rendering the scene or layout solver.
  */
 const SunOrb: React.FC<{ isStorm: boolean }> = ({ isStorm }) => {
-  const { progress } = useSunProgress();
+  // useSunProgress() returns 0..100; getSunPosition() expects 0..1.
+  const progressPct = useSunProgress();
   const phase = useCountdownPhase();
   const isLive = phase === 'live';
-  const { cx, cy } = getSunPosition(progress);
+  const { cx, cy } = getSunPosition(isLive ? 1 : progressPct / 100);
 
   if (isStorm) {
     return (
