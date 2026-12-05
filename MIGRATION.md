@@ -44,8 +44,10 @@ This runbook documents the deployment, rebrand alignment, and reveal-day cutover
 | CNAME | @    | `<maintenance-target>.pages.dev`     | Auto | Proxied (Cloudflare)|
 | CNAME | www  | `polylance.codes`                    | Auto | Proxied             |
 
-- Deploy the standalone static package from `polylance-maintenance/` to this domain.
-- The `_headers` and `_redirects` ensure all incoming requests receive **HTTP 503 Service Unavailable** with `Retry-After: 86400` and `noindex`.
+- Deploy the Worker in `polylance-maintenance/` (`cd polylance-maintenance && npx wrangler deploy`), then attach `polylance.codes` and `www.polylance.codes` to it as custom domains. With a Worker custom domain the CNAME rows above are not needed.
+- Before the reveal instant the Worker answers every page with **HTTP 503 Service Unavailable**, `Retry-After: 86400` and `X-Robots-Tag: noindex`, and the notice links to the same path on `polylancezenith.com`.
+- From `2026-12-16T18:30:00Z` the same Worker answers every request with a **permanent 301** to `https://polylancezenith.com/<same path and query>`. No redeploy or dashboard change is needed on reveal day.
+- Cloudflare `_redirects` files cannot return a 503, so the maintenance phase needs the Worker rather than a static `_redirects` rule.
 
 ---
 
@@ -84,7 +86,9 @@ At the exact second, the reveal page automatically:
 Deploy the new **PolyLance Zenith** application bundle to the root of `https://polylancezenith.com`.
 
 ### Step 3: `polylance.codes` Cutover (Remove 503, Enable 301)
-Switch `polylance.codes` from the maintenance page to a permanent 301 redirect rule to pass all SEO link equity and route legacy bookmarks:
+If `polylance.codes` is served by the `polylance-maintenance` Worker, this happens automatically at the reveal instant: check that `curl -I https://polylance.codes/jobs/123` returns `301` with `Location: https://polylancezenith.com/jobs/123`.
+
+Otherwise, switch `polylance.codes` to a permanent 301 redirect rule to pass all SEO link equity and route legacy bookmarks:
 
 #### Via Cloudflare Dashboard (Recommended, Zero Downtime):
 1. Navigate to Cloudflare Dashboard -> `polylance.codes` -> **Rules** -> **Redirect Rules**.
@@ -96,7 +100,6 @@ Switch `polylance.codes` from the maintenance page to a permanent 301 redirect r
 3. Save and deploy.
 
 #### Via Static Host Config (`_redirects`):
-Replace `/* /index.html 503` with:
 ```text
 /*    https://polylancezenith.com/:splat   301!
 ```
