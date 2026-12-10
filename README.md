@@ -1,10 +1,10 @@
 # PolyLance Reveal Countdown Site
 
-Standalone countdown and migration announcement site for `polylance.codes`.
+Standalone countdown and migration announcement site for **PolyLance Zenith**, served at `polylancezenith.com` until the new app replaces it on reveal day.
 
 ## Overview
-- **Old Domain**: `polylance.codes` (serves only this countdown site)
-- **New Domain**: `polylancezenith.com` (`NEW_ORIGIN`)
+- **Countdown host**: `polylancezenith.com` (`NEW_ORIGIN`), this app
+- **Legacy domain**: `polylance.codes`, served by the maintenance Worker in [`polylance-maintenance/`](./polylance-maintenance) (503 notice, then a permanent 301 at the reveal instant)
 - **Reveal Target**: Thursday, 17 December 2026 at 12:00 AM IST (`2026-12-16T18:30:00Z` UTC)
 
 ## Tech Stack
@@ -12,7 +12,7 @@ Standalone countdown and migration announcement site for `polylance.codes`.
 - Vite 8
 - Tailwind CSS v4 (flat light theme, PolyLance design system)
 - Lucide React icons
-- Vitest for automated drift & offset test suites
+- Vitest for drift & offset unit tests, Playwright + axe-core for e2e
 
 ## Key Features
 1. **Server-Authoritative Countdown Engine**:
@@ -25,9 +25,8 @@ Standalone countdown and migration announcement site for `polylance.codes`.
    - Number tiles are `aria-hidden="true"`.
    - Visually hidden screen reader live summary updated once per minute (`aria-live="polite"`).
 3. **Domain Migration Guidance**:
-   - Highlights the move to `polylancezenith.com`.
-   - Deep-link helper: detects subpaths like `/jobs/123` and provides a direct one-click button to open that exact path on the new site.
-   - Injects `noindex, follow` on any non-root path.
+   - Highlights the move to `polylancezenith.com`, with a link checker in the Safety section.
+   - Old `polylance.codes` deep links such as `/jobs/123` are handled by the maintenance Worker, which links to (and after the reveal, 301-redirects to) the same path on `polylancezenith.com`.
 4. **Calendar & Share**:
    - Client-side `.ics` generator with standard iCalendar format.
    - Web Share API integration with automatic fallback to clipboard copy.
@@ -45,9 +44,20 @@ npm run dev
 # Run unit & offset tests
 npm test
 
-# Production build
+# Production build (generates icons, pre-renders, runs seo:check)
 npm run build
+
+# End-to-end tests, including the reveal-day dry run (e2e/reveal-day.spec.ts)
+npx playwright install chromium
+npx playwright test
 ```
+
+## Deployment
+Both hosts run on Cloudflare Workers with static assets:
+- `wrangler.jsonc` (repo root): the countdown site from `dist/` with SPA fallback. Headers come from `public/_headers`.
+- `polylance-maintenance/wrangler.jsonc`: the `polylance.codes` maintenance Worker.
+
+These are the only deploy configs. Netlify, Vercel, nginx and Apache configs were removed so security headers live in one place.
 
 ## Deployment & Cutover
 See [`MIGRATION.md`](./MIGRATION.md) for full DNS, SSL, header configurations, and reveal-day 301 redirect setup.

@@ -4,7 +4,7 @@ import sharp from 'sharp';
 
 const rootDir = process.cwd();
 const publicDir = path.join(rootDir, 'public');
-const maintDir = path.resolve(rootDir, '..', 'polylance-maintenance');
+const maintDir = path.join(rootDir, 'polylance-maintenance', 'public');
 const sourceLogoPath = path.join(publicDir, 'logo.png');
 
 if (!fs.existsSync(sourceLogoPath)) {

@@ -1,0 +1,13 @@
+// Deploy from this folder: npx wrangler deploy
+// Then attach polylance.codes and www.polylance.codes as custom domains of this Worker.
+{
+  "name": "polylance-codes-maintenance",
+  "main": "./worker.js",
+  "compatibility_date": "2026-11-10",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}
