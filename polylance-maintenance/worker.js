@@ -7,8 +7,10 @@
  * path on polylancezenith.com, with no redeploy or dashboard change needed.
  */
 
-export const REVEAL_AT_UTC = '2026-12-16T18:30:00Z';
-export const NEW_ORIGIN = 'https://polylancezenith.com';
+// Single source of truth shared with the countdown site, so the two can't drift.
+import { REVEAL_AT_UTC, NEW_ORIGIN } from '../src/config.ts';
+
+export { REVEAL_AT_UTC, NEW_ORIGIN };
 const REVEAL_MS = Date.parse(REVEAL_AT_UTC);
 const STATIC_FILE = /\.(ico|png|svg|webmanifest)$/i;
 

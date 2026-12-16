@@ -48,7 +48,7 @@ This runbook documents the deployment, rebrand alignment, and reveal-day cutover
 
 - Deploy the Worker in `polylance-maintenance/` (`cd polylance-maintenance && npx wrangler deploy`), then attach `polylance.codes` and `www.polylance.codes` to it as custom domains. With a Worker custom domain the CNAME rows above are not needed.
 - Before the reveal instant the Worker answers every page with **HTTP 503 Service Unavailable**, `Retry-After: 86400` and `X-Robots-Tag: noindex`, and the notice links to the same path on `polylancezenith.com`.
-- From `2026-12-16T18:30:00Z` the same Worker answers every request with a **permanent 301** to `https://polylancezenith.com/<same path and query>`. No redeploy or dashboard change is needed on reveal day.
+- From the reveal instant (`REVEAL_AT_UTC` in `src/config.ts`, which the Worker imports) the same Worker answers every request with a **permanent 301** to `https://polylancezenith.com/<same path and query>`. No redeploy or dashboard change is needed on reveal day.
 - Cloudflare `_redirects` files cannot return a 503, so the maintenance phase needs the Worker rather than a static `_redirects` rule.
 
 ---
