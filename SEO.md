@@ -48,7 +48,7 @@ Test `https://polylancezenith.com/` with:
 ## 5. Core Web Vitals Targets
 
 Monitor under **Experience → Core Web Vitals**:
-- **LCP (Largest Contentful Paint)**: `< 2.0s` on mobile 4G (H1 text renders immediately via pre-rendered HTML and preloaded Hanken Grotesk WOFF2 fonts; Three.js, GSAP, and Lenis load asynchronously after first paint).
+- **LCP (Largest Contentful Paint)**: `< 2.0s` on mobile 4G (H1 text renders immediately via pre-rendered HTML and preloaded Hanken Grotesk WOFF2 fonts; GSAP and Lenis load asynchronously after first paint).
 - **INP (Interaction to Next Paint)**: `< 200ms`.
 - **CLS (Cumulative Layout Shift)**: `< 0.02` (size-adjusted fallback font + zero parent re-renders on countdown ticks).
 

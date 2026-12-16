@@ -147,11 +147,16 @@ scanDir(path.resolve(process.cwd(), 'src'));
 if (forbiddenIpPattern.test(html)) {
   errors.push('Forbidden IP term found in dist/index.html');
 }
-const maintHtmlPath = path.resolve(process.cwd(), '..', 'polylance-maintenance', 'index.html');
-if (fs.existsSync(maintHtmlPath)) {
+const maintHtmlPath = path.resolve(process.cwd(), 'polylance-maintenance', 'public', 'index.html');
+if (!fs.existsSync(maintHtmlPath)) {
+  errors.push('Missing polylance-maintenance/public/index.html (polylance.codes maintenance page)');
+} else {
   const maintHtml = fs.readFileSync(maintHtmlPath, 'utf8');
   if (forbiddenIpPattern.test(maintHtml)) {
-    errors.push('Forbidden IP term found in polylance-maintenance/index.html');
+    errors.push('Forbidden IP term found in polylance-maintenance/public/index.html');
+  }
+  if (!/<meta name="robots" content="noindex/.test(maintHtml)) {
+    errors.push('polylance-maintenance/public/index.html must be noindex');
   }
 }
 
