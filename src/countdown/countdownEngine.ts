@@ -204,7 +204,10 @@ export class CountdownEngine {
   public async start(): Promise<void> {
     if (this.isDestroyed) return;
 
-    // Initial sync
+    // Immediate local tick after hydration so live time displays right away before server sync completes
+    this.tick();
+
+    // Initial server sync
     await this.syncTime();
 
     if (this.isDestroyed) return;

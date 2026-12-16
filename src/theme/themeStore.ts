@@ -23,7 +23,7 @@ export function applyThemeToDom(theme: ThemeName): void {
   document.documentElement.dataset.theme = theme;
   const metaThemeColor = document.querySelector('meta[name="theme-color"]');
   if (metaThemeColor) {
-    metaThemeColor.setAttribute('content', theme === 'storm' ? '#0A0E11' : '#FFFFFF');
+    metaThemeColor.setAttribute('content', theme === 'storm' ? '#0B0D12' : '#FFFFFF');
   }
 }
 

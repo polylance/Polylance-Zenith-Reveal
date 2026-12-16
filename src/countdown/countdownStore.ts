@@ -19,10 +19,10 @@ function computeProgressPct(remainingMs: number, isLive: boolean): number {
   return Math.max(0, Math.min(100, Math.round(((total - remainingMs) / total) * 1000) / 10));
 }
 
-// Safe deterministic initial state for SSR / first paint
+// Safe deterministic initial state matching SSR and initial hydration (live time applied immediately in ensureEngineStarted)
 const defaultUnits = computeCountdownUnits(
   targetUtcMs,
-  typeof window !== 'undefined' ? Date.now() : new Date('2026-11-10T12:00:00Z').getTime()
+  new Date('2026-11-10T12:00:00Z').getTime()
 );
 
 let currentState: CountdownState = {

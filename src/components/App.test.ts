@@ -26,7 +26,7 @@ describe('App Full Integration & Neo-Brutalist Redesign Verification', () => {
   it('exports valid constants and configurations', () => {
     expect(App).toBeDefined();
     expect(NEW_ORIGIN).toBe('https://polylancezenith.com');
-    expect(REVEAL_IST_LABEL).toBe('17 Dec 2026, 12:00 AM IST');
+    expect(REVEAL_IST_LABEL).toBe('17 Dec 2026, 7:30 PM IST');
     expect(OFFICIAL_HOSTS).toContain('polylancezenith.com');
     expect(UPCOMING_FEATURES).toHaveLength(4);
   });

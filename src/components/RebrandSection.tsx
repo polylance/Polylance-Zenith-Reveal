@@ -41,7 +41,7 @@ export const RebrandSection: React.FC<RebrandSectionProps> = ({ onZenithClick })
 
         tl.fromTo(
           polyRef.current,
-          { opacity: 0.25 },
+          { opacity: 0.56 },
           { opacity: 1, duration: 0.6, ease: 'power2.out' },
           0
         )
@@ -208,7 +208,7 @@ export const RebrandSection: React.FC<RebrandSectionProps> = ({ onZenithClick })
           className="mt-16 sm:mt-24 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"
         >
           {/* Left Card: What's Changing */}
-          <div className="apple-card-flat bg-[var(--surface-2)] p-8 sm:p-10 rounded-[28px]">
+          <div className="apple-card-flat storm-surface-elevated bg-[var(--surface-2)] p-8 sm:p-10 rounded-[28px] storm-radius-lg">
             <h3 className="text-2xl font-extrabold text-[var(--text)] mb-8">
               What&apos;s changing
             </h3>
@@ -218,7 +218,7 @@ export const RebrandSection: React.FC<RebrandSectionProps> = ({ onZenithClick })
                   key={idx}
                   className="rebrand-row flex items-start gap-3.5 pb-4 border-b border-[var(--hairline)] last:border-none last:pb-0"
                 >
-                  <div className="w-6 h-6 rounded-full bg-[var(--brand-tint)] text-[var(--brand-text)] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-full storm-radius-xs bg-[var(--brand-tint)] text-[var(--brand-text)] flex items-center justify-center shrink-0 mt-0.5">
                     <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" aria-hidden="true" />
                   </div>
                   <div>
@@ -235,14 +235,14 @@ export const RebrandSection: React.FC<RebrandSectionProps> = ({ onZenithClick })
           </div>
 
           {/* Right Card: What Stays the Same */}
-          <div className="apple-card-flat bg-[var(--surface-2)] p-8 sm:p-10 rounded-[28px]">
+          <div className="apple-card-flat storm-surface-elevated bg-[var(--surface-2)] p-8 sm:p-10 rounded-[28px] storm-radius-lg">
             <h3 className="text-2xl font-extrabold text-[var(--text)] mb-8">
               What stays the same
             </h3>
             <div className="space-y-4">
               {stayingRows.map((row, idx) => (
                 <div key={idx} className="rebrand-row flex items-center gap-3.5 py-1">
-                  <div className="w-6 h-6 rounded-full bg-[var(--green-900)] text-[var(--green-300)] flex items-center justify-center shrink-0">
+                  <div className="w-6 h-6 rounded-full storm-radius-xs bg-[var(--green-900)] text-[var(--green-300)] flex items-center justify-center shrink-0">
                     <Check className="w-3.5 h-3.5 stroke-[2.5]" aria-hidden="true" />
                   </div>
                   <span className="text-base sm:text-[17px] text-[var(--text)] font-medium leading-snug">

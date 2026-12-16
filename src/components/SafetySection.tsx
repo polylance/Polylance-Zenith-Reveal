@@ -64,12 +64,12 @@ export const SafetySection: React.FC = () => {
         </div>
 
         {/* 2-Column Domain Passport + Reassurance Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 golden-layout gap-8 items-start">
           {/* Left: Domain Passport + Link Checker */}
-          <div className="lg:col-span-7 apple-card-flat p-6 sm:p-10 rounded-[28px] bg-[var(--surface-2)]">
+          <div className="lg:col-span-7 apple-card-flat storm-surface-elevated p-6 sm:p-10 rounded-[28px] storm-radius-lg bg-[var(--surface-2)]">
             <div className="space-y-4">
               {/* Row 1: Official */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between p-5 rounded-2xl bg-[var(--surface)] border border-[var(--hairline)] gap-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between p-5 rounded-2xl storm-radius-md bg-[var(--surface)] border border-[var(--hairline)] gap-3">
                 <div className="flex items-center gap-3.5">
                   <div className="w-9 h-9 rounded-full bg-[var(--green-900)] text-[var(--green-300)] flex items-center justify-center shrink-0">
                     <Lock className="w-4 h-4" aria-hidden="true" />
@@ -90,7 +90,7 @@ export const SafetySection: React.FC = () => {
               </div>
 
               {/* Row 2: Maintenance */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between p-5 rounded-2xl bg-[var(--maint-bg)] border border-[var(--maint-border)] gap-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between p-5 rounded-2xl storm-radius-md bg-[var(--maint-bg)] border border-[var(--maint-border)] gap-3">
                 <div className="flex items-center gap-3.5">
                   <div className="w-9 h-9 rounded-full bg-[var(--surface)] border border-[var(--maint-border)] text-[var(--maint-icon)] flex items-center justify-center shrink-0">
                     <Wrench className="w-4 h-4" aria-hidden="true" />
@@ -130,19 +130,19 @@ export const SafetySection: React.FC = () => {
                     value={urlInput}
                     onChange={(e) => handleLinkCheck(e.target.value)}
                     placeholder="Paste any link to verify (e.g. https://polylancezenith.com)"
-                    className="w-full pl-10 pr-4 py-3 text-[16px] sm:text-sm rounded-full bg-[var(--surface)] text-[var(--text)] placeholder:text-[var(--text-subtle)] border border-[var(--hairline)] focus:outline-none focus:border-[var(--brand-hi)] transition-colors"
+                    className="w-full pl-10 pr-4 py-3 text-[16px] sm:text-sm rounded-full storm-input bg-[var(--surface)] text-[var(--text)] placeholder:text-[var(--text-subtle)] border border-[var(--hairline)] focus:outline-none focus:border-[var(--brand-hi)] transition-colors"
                   />
                 </div>
 
                 {checkResult.status !== 'idle' && (
                   <div className="flex items-center shrink-0">
                     {checkResult.status === 'official' ? (
-                      <span className="px-4 py-2.5 rounded-full bg-[var(--green-900)] text-[var(--green-100)] text-xs font-semibold border border-[var(--green-border)] flex items-center gap-1.5">
+                      <span className="px-4 py-2.5 rounded-full storm-radius-md bg-[var(--green-900)] text-[var(--green-100)] text-xs font-semibold border border-[var(--green-border)] flex items-center gap-1.5">
                         <Check className="w-4 h-4" aria-hidden="true" />
                         OFFICIAL
                       </span>
                     ) : (
-                      <span className="px-4 py-2.5 rounded-full bg-[var(--danger-bg)] text-[var(--danger-text)] text-xs font-semibold border border-[var(--danger-border)] flex items-center gap-1.5">
+                      <span className="px-4 py-2.5 rounded-full storm-radius-md bg-[var(--danger-bg)] text-[var(--danger-text)] text-xs font-semibold border border-[var(--danger-border)] flex items-center gap-1.5">
                         <AlertCircle className="w-4 h-4" aria-hidden="true" />
                         NOT OFFICIAL
                       </span>
@@ -158,8 +158,8 @@ export const SafetySection: React.FC = () => {
 
           {/* Right: 3 Reassurance Cards */}
           <div className="lg:col-span-5 flex flex-col gap-5">
-            <div className="apple-card-flat p-7 rounded-[24px] flex items-start gap-4 transition-transform duration-200 hover:-translate-y-1">
-              <div className="w-7 h-7 rounded-full bg-[var(--green-900)] text-[var(--green-300)] flex items-center justify-center shrink-0 mt-0.5">
+            <div className="apple-card-flat p-7 rounded-[24px] storm-radius-lg flex items-start gap-4 transition-transform duration-200 hover:-translate-y-1">
+              <div className="w-7 h-7 rounded-full storm-radius-xs bg-[var(--green-900)] text-[var(--green-300)] flex items-center justify-center shrink-0 mt-0.5">
                 <Check className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
               </div>
               <p className="text-[16px] text-[var(--text)] font-semibold leading-relaxed">
@@ -167,8 +167,8 @@ export const SafetySection: React.FC = () => {
               </p>
             </div>
 
-            <div className="apple-card-flat p-7 rounded-[24px] flex items-start gap-4 transition-transform duration-200 hover:-translate-y-1">
-              <div className="w-7 h-7 rounded-full bg-[var(--green-900)] text-[var(--green-300)] flex items-center justify-center shrink-0 mt-0.5">
+            <div className="apple-card-flat p-7 rounded-[24px] storm-radius-lg flex items-start gap-4 transition-transform duration-200 hover:-translate-y-1">
+              <div className="w-7 h-7 rounded-full storm-radius-xs bg-[var(--green-900)] text-[var(--green-300)] flex items-center justify-center shrink-0 mt-0.5">
                 <Check className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
               </div>
               <p className="text-[16px] text-[var(--text)] font-semibold leading-relaxed">
@@ -176,8 +176,8 @@ export const SafetySection: React.FC = () => {
               </p>
             </div>
 
-            <div className="apple-card-flat p-7 rounded-[24px] flex items-start gap-4 transition-transform duration-200 hover:-translate-y-1">
-              <div className="w-7 h-7 rounded-full bg-[var(--green-900)] text-[var(--green-300)] flex items-center justify-center shrink-0 mt-0.5">
+            <div className="apple-card-flat p-7 rounded-[24px] storm-radius-lg flex items-start gap-4 transition-transform duration-200 hover:-translate-y-1">
+              <div className="w-7 h-7 rounded-full storm-radius-xs bg-[var(--green-900)] text-[var(--green-300)] flex items-center justify-center shrink-0 mt-0.5">
                 <Check className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
               </div>
               <p className="text-[16px] text-[var(--text)] font-semibold leading-relaxed">

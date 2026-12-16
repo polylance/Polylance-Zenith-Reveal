@@ -49,17 +49,20 @@ export const HowItWorksSection: React.FC = () => {
 
   const c = isStorm
     ? {
-        track: '#26323A',
-        brand: '#4C8DFF',
-        nodeFill: '#1A242A',
-        nodeStroke: '#26323A',
-        activeFill: '#132236',
-        circleFill: '#131B20',
-        text: '#EAF0F3',
-        dotInactive: '#3A4A54',
-        green: '#62D26F',
-        greenBg: '#0F2A1A',
-        certFill: '#131B20',
+        track: '#2A3342',
+        brand: '#87A2FF',
+        nodeFill: '#171D28',
+        nodeStroke: '#2A3342',
+        activeFill: '#162038',
+        circleFill: '#11151D',
+        text: '#F1F4F9',
+        dotInactive: '#394559',
+        green: '#4ADE80',
+        greenBg: '#122620',
+        certFill: '#171D28',
+        coinFill: '#0F2147',
+        coinStroke: '#87A2FF',
+        coinText: '#F1F4F9',
       }
     : {
         track: '#E5E7EB',
@@ -73,6 +76,9 @@ export const HowItWorksSection: React.FC = () => {
         green: '#059669',
         greenBg: '#ECFDF5',
         certFill: '#FFFFFF',
+        coinFill: '#0047AB',
+        coinStroke: '#059669',
+        coinText: '#FFFFFF',
       };
 
   return (
@@ -103,7 +109,7 @@ export const HowItWorksSection: React.FC = () => {
         {/* Desktop Sticky Two-Column Stepper */}
         <div
           ref={stageRef}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start lg:min-h-[110vh]"
+          className="grid grid-cols-1 lg:grid-cols-12 golden-layout-reverse gap-10 lg:gap-12 items-start lg:min-h-[110vh]"
         >
           {/* Left: 4 Steps */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
@@ -114,7 +120,8 @@ export const HowItWorksSection: React.FC = () => {
                   key={step.stepNumber}
                   type="button"
                   onClick={() => setActiveStep(step.stepNumber)}
-                  className={`w-full text-left p-6 rounded-[24px] transition-colors duration-300 cursor-pointer border ${
+                  aria-current={isActive ? 'step' : undefined}
+                  className={`w-full text-left p-6 rounded-[24px] storm-radius-md transition-colors duration-300 cursor-pointer border ${
                     isActive
                       ? 'bg-[var(--surface)] border-[var(--hairline)] shadow-sm'
                       : 'bg-transparent border-transparent hover:bg-[var(--surface)]/60'
@@ -130,7 +137,7 @@ export const HowItWorksSection: React.FC = () => {
                     {step.description}
                   </p>
                   {step.note && (
-                    <p className="mt-2.5 text-xs font-semibold text-[var(--brand-text)] bg-[var(--brand-tint)] inline-block px-3 py-1 rounded-full">
+                    <p className="mt-2.5 text-xs font-semibold text-[var(--brand-text)] bg-[var(--brand-tint)] inline-block px-3 py-1 rounded-full storm-radius-sm">
                       {step.note}
                     </p>
                   )}
@@ -141,7 +148,7 @@ export const HowItWorksSection: React.FC = () => {
 
           {/* Right: Large SVG Stage */}
           <div className="lg:col-span-7 lg:sticky lg:top-28">
-            <div className="w-full rounded-[32px] bg-[var(--surface)] border border-[var(--hairline)] p-6 sm:p-10 shadow-xs">
+            <div className="w-full rounded-[32px] storm-radius-lg bg-[var(--surface)] border border-[var(--hairline)] p-6 sm:p-10 shadow-xs">
               <svg
                 viewBox="0 0 480 260"
                 className="w-full h-auto"
@@ -234,8 +241,8 @@ export const HowItWorksSection: React.FC = () => {
 
                 {/* Animated Travelling Coin Disc */}
                 <g transform={`translate(${getCoinX()}, 86)`} className="transition-transform duration-500">
-                  <circle cx="0" cy="0" r="13" fill="#0047AB" stroke={c.green} strokeWidth="2" />
-                  <text x="0" y="4" fontSize="8" fontWeight="800" fill="#FFFFFF" textAnchor="middle">
+                  <circle cx="0" cy="0" r="13" fill={c.coinFill} stroke={c.coinStroke} strokeWidth="2" />
+                  <text x="0" y="4" fontSize="8" fontWeight="800" fill={c.coinText} textAnchor="middle">
                     USDC
                   </text>
                 </g>

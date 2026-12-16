@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useCountdownTick } from '../countdown/countdownStore';
+import { useTheme } from '../theme/themeStore';
 import { NEW_ORIGIN, REVEAL_AT_UTC, START_AT_UTC, START_LABEL, REVEAL_IST_LABEL } from '../config';
 import { Calendar, Share2, CheckCircle2, ArrowRight } from 'lucide-react';
 
@@ -9,24 +10,23 @@ interface CountdownCardProps {
 
 export const CountdownCard: React.FC<CountdownCardProps> = ({ variant = 'hero' }) => {
   const { units, usingDeviceClock, accessibleSummary } = useCountdownTick();
+  const { isStorm } = useTheme();
   const [copiedToast, setCopiedToast] = useState(false);
+  const [localTimeString, setLocalTimeString] = useState<string | null>(null);
 
-  // Count-up intro (00 -> live values over 1.2s, once per session, skipped under reduced motion)
-  const [introProgress, setIntroProgress] = useState<number>(() => {
-    if (typeof window === 'undefined') return 1;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const seen = sessionStorage.getItem('pl_zenith_counted_up') === 'true';
-    return prefersReduced || seen ? 1 : 0;
-  });
+  // Count-up intro (00 -> live values over 1.2s after hydration, once per session, skipped under reduced motion)
+  const [introProgress, setIntroProgress] = useState<number>(1);
 
   useEffect(() => {
-    if (introProgress >= 1 || units.isLive) {
-      if (typeof window !== 'undefined') {
-        sessionStorage.setItem('pl_zenith_counted_up', 'true');
-      }
+    if (typeof window === 'undefined' || units.isLive) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const seen = sessionStorage.getItem('pl_zenith_counted_up') === 'true';
+    if (prefersReduced || seen) {
+      sessionStorage.setItem('pl_zenith_counted_up', 'true');
       return;
     }
 
+    setIntroProgress(0);
     const duration = 1200;
     const start = performance.now();
     let rafId: number;
@@ -53,19 +53,21 @@ export const CountdownCard: React.FC<CountdownCardProps> = ({ variant = 'hero' }
   const displayMinutes = introProgress < 1 ? Math.round(units.minutes * introProgress) : units.minutes;
   const displaySeconds = introProgress < 1 ? Math.round(units.seconds * introProgress) : units.seconds;
 
-  const localTimeString = useMemo(() => {
+  useEffect(() => {
     try {
       const targetDate = new Date(REVEAL_AT_UTC);
-      return new Intl.DateTimeFormat(undefined, {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit',
-        timeZoneName: 'short',
-      }).format(targetDate);
+      setLocalTimeString(
+        new Intl.DateTimeFormat(undefined, {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+          timeZoneName: 'short',
+        }).format(targetDate)
+      );
     } catch {
-      return null;
+      setLocalTimeString(null);
     }
   }, []);
 
@@ -86,10 +88,10 @@ export const CountdownCard: React.FC<CountdownCardProps> = ({ variant = 'hero' }
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH',
       'BEGIN:VEVENT',
-      'UID:polylance-zenith-reveal-20261216T183000Z@polylancezenith.com',
+      'UID:polylance-zenith-reveal-20261217T140000Z@polylancezenith.com',
       'DTSTAMP:20261110T000000Z',
-      'DTSTART:20261216T183000Z',
-      'DTEND:20261216T193000Z',
+      'DTSTART:20261217T140000Z',
+      'DTEND:20261217T150000Z',
       'SUMMARY:PolyLance Zenith reveal',
       'DESCRIPTION:PolyLance (now PolyLance Zenith) reveals its new interface on https://polylancezenith.com. Freelancing protocol on Polygon with milestone escrow and a 5% total fee.',
       'URL:https://polylancezenith.com',
@@ -145,12 +147,12 @@ export const CountdownCard: React.FC<CountdownCardProps> = ({ variant = 'hero' }
 
   return (
     <div
-      className={`w-full bg-[#0047AB] text-white relative overflow-hidden border border-white/15 ${
+      className={`w-full bg-[#0047AB] text-white relative overflow-hidden border border-white/15 storm-countdown-card ${
         isClosing
-          ? 'rounded-[32px] sm:rounded-[40px] p-8 sm:p-14'
+          ? 'rounded-[32px] sm:rounded-[40px] p-8 sm:p-14 storm-countdown-card--closing'
           : 'rounded-[28px] p-5 sm:p-7 shadow-sm'
       }`}
-      style={{ backgroundColor: '#0047AB', color: '#FFFFFF' }}
+      style={{ backgroundColor: isStorm ? '#0F2147' : '#0047AB', color: '#FFFFFF' }}
     >
       {/* Screen reader live summary */}
       <div className="sr-only" aria-live="polite" aria-atomic="true">
@@ -278,16 +280,27 @@ export const CountdownCard: React.FC<CountdownCardProps> = ({ variant = 'hero' }
               <button
                 type="button"
                 onClick={handleAddToCalendar}
-                className="bg-white text-[#0A0A0F] hover:bg-[#F5F7FB] rounded-full min-h-[38px] px-4 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-transform active:scale-[0.98] cursor-pointer"
+                className={`rounded-full storm-radius-md min-h-[38px] px-4 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer ${
+                  isStorm
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)] font-bold'
+                    : 'bg-white text-[#0A0A0F] hover:bg-[#F5F7FB]'
+                }`}
               >
-                <Calendar className="w-3.5 h-3.5 text-[#0047AB]" aria-hidden="true" />
+                <Calendar
+                  className={`w-3.5 h-3.5 ${isStorm ? 'text-[var(--primary-foreground)]' : 'text-[#0047AB]'}`}
+                  aria-hidden="true"
+                />
                 <span>Add to calendar</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleShare}
-                className="min-h-[38px] px-4 rounded-full border border-white/45 text-white hover:bg-white/10 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-transform active:scale-[0.98] cursor-pointer"
+                className={`min-h-[38px] px-4 rounded-full storm-radius-md border text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer ${
+                  isStorm
+                    ? 'bg-[var(--surface-elevated)]/80 border-[var(--border)] hover:bg-[var(--surface-hover)] hover:border-[var(--border-strong)]'
+                    : 'border-white/45 hover:bg-white/10'
+                }`}
               >
                 <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{copiedToast ? 'Copied' : 'Share'}</span>
@@ -303,10 +316,10 @@ export const CountdownCard: React.FC<CountdownCardProps> = ({ variant = 'hero' }
             aria-valuemin={0}
             aria-valuemax={100}
             title={`Starts counting from ${START_LABEL} · reveals 17 Dec 2026`}
-            className="absolute bottom-0 left-0 right-0 h-1 bg-white/25"
+            className={`absolute bottom-0 left-0 right-0 h-1 ${isStorm ? 'bg-white/15' : 'bg-white/25'}`}
           >
             <div
-              className="h-full bg-white transition-all duration-500"
+              className={`h-full transition-all duration-500 ${isStorm ? 'bg-[var(--primary)]' : 'bg-white'}`}
               style={{ width: `${progressPercent}%` }}
             />
           </div>

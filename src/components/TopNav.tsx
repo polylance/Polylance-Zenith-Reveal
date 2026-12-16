@@ -23,11 +23,11 @@ const NavCountdownPill: React.FC<{ visible: boolean }> = ({ visible }) => {
       }`}
     >
       {units.isLive ? (
-        <span className="px-3 py-1.5 rounded-full text-xs font-bold bg-[var(--green-900)] text-[var(--green-100)] border border-[var(--green-border)]">
+        <span className="px-3 py-1.5 rounded-full storm-radius-sm text-xs font-bold bg-[var(--green-900)] text-[var(--green-100)] border border-[var(--green-border)]">
           Live now
         </span>
       ) : (
-        <div className="px-3 py-1.5 rounded-full bg-[var(--brand-tint)] text-[var(--brand-text)] border border-[var(--brand-border)] text-xs font-semibold font-tabular whitespace-nowrap">
+        <div className="px-3 py-1.5 rounded-full storm-radius-sm bg-[var(--brand-tint)] text-[var(--brand-text)] border border-[var(--brand-border)] text-xs font-semibold font-tabular whitespace-nowrap">
           <span className="sm:hidden">
             {formatUnit(units.days)}d {formatUnit(units.hours)}h
           </span>
@@ -130,13 +130,20 @@ export const TopNav: React.FC = () => {
                 key={link.id}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className={`transition-colors whitespace-nowrap ${
+                aria-current={isActive ? 'location' : undefined}
+                className={`relative py-1 rounded-[var(--radius-xs)] transition-colors whitespace-nowrap ${
                   isActive
                     ? 'text-[var(--brand-text)] font-semibold'
                     : 'text-[var(--text-muted)] hover:text-[var(--text)]'
                 }`}
               >
                 {link.label}
+                {isActive && isStorm && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-[var(--brand-text)]"
+                  />
+                )}
               </a>
             );
           })}
@@ -153,10 +160,10 @@ export const TopNav: React.FC = () => {
             aria-label="Switch theme"
             aria-pressed={isStorm}
             title={isStorm ? 'Switch to Light theme' : 'Switch to Storm theme'}
-            className="w-11 h-11 rounded-full border border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--surface-hover)] hover:border-[var(--brand-text)] flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+            className="w-11 h-11 rounded-full storm-radius-md border border-[var(--hairline)] bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--surface-hover)] hover:border-[var(--brand-text)] flex items-center justify-center shrink-0 cursor-pointer transition-colors"
           >
             {isStorm ? (
-              <Sun className="w-4 h-4 text-[var(--green-300)]" aria-hidden="true" />
+              <Sun className="w-4 h-4 text-[var(--warning)]" aria-hidden="true" />
             ) : (
               <CloudLightning className="w-4 h-4 text-[var(--brand-text)]" aria-hidden="true" />
             )}
@@ -167,7 +174,7 @@ export const TopNav: React.FC = () => {
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={mobileMenuOpen}
-            className="md:hidden w-11 h-11 rounded-full border border-[var(--hairline)] bg-[var(--surface)] flex items-center justify-center text-[var(--text)] hover:bg-[var(--surface-hover)] shrink-0 cursor-pointer"
+            className="md:hidden w-11 h-11 rounded-full storm-radius-md border border-[var(--hairline)] bg-[var(--surface)] flex items-center justify-center text-[var(--text)] hover:bg-[var(--surface-hover)] shrink-0 cursor-pointer transition-colors"
           >
             <Menu className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -203,7 +210,7 @@ export const TopNav: React.FC = () => {
                 key={link.id}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className="w-full py-3.5 px-6 rounded-full border border-[var(--hairline)] bg-[var(--surface)] text-lg font-semibold text-[var(--text)] text-center hover:border-[var(--brand-text)] hover:text-[var(--brand-text)]"
+                className="w-full py-3.5 px-6 rounded-full storm-radius-md border border-[var(--hairline)] bg-[var(--surface)] text-lg font-semibold text-[var(--text)] text-center hover:border-[var(--brand-text)] hover:text-[var(--brand-text)] transition-colors"
               >
                 {link.label}
               </a>
@@ -214,7 +221,7 @@ export const TopNav: React.FC = () => {
               onClick={toggleTheme}
               aria-pressed={isStorm}
               aria-label="Switch theme"
-              className="mt-2 w-full py-3.5 px-6 rounded-full border border-[var(--brand-border)] bg-[var(--brand-tint)] text-base font-semibold text-[var(--brand-text)] flex items-center justify-center gap-2 cursor-pointer"
+              className="mt-2 w-full py-3.5 px-6 rounded-full storm-radius-md border border-[var(--brand-border)] bg-[var(--brand-tint)] text-base font-semibold text-[var(--brand-text)] flex items-center justify-center gap-2 cursor-pointer transition-colors"
             >
               {isStorm ? (
                 <>

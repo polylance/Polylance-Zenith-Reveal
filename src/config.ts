@@ -19,14 +19,14 @@ export const OFFICIAL_HOSTS = [
   "127.0.0.1",
 ];
 
-// Absolute UTC instant for reveal: Thursday, 17 December 2026 at 12:00 AM IST
-export const REVEAL_AT_UTC = "2026-12-16T18:30:00Z";
+// Absolute UTC instant for reveal: Thursday, 17 December 2026 at 7:30 PM IST
+export const REVEAL_AT_UTC = "2026-12-17T14:00:00Z";
 
 // Real project launch timestamp for progress bar
 export const START_AT_UTC = "2026-11-10T00:00:00Z";
 export const START_LABEL = "10 Nov 2026";
 
-export const REVEAL_IST_LABEL = "17 Dec 2026, 12:00 AM IST";
+export const REVEAL_IST_LABEL = "17 Dec 2026, 7:30 PM IST";
 
 export interface UpcomingFeature {
   id: string;
@@ -174,7 +174,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: "When does the new interface arrive and what happens on 17 December?",
     answer:
-      "The new PolyLance Zenith interface arrives on Thursday, 17 December 2026 at 12:00 AM IST (16 December 2026, 18:30 UTC). When the countdown reaches zero, the site transitions automatically to let you enter the new interface.",
+      "The new PolyLance Zenith interface arrives on Thursday, 17 December 2026 at 7:30 PM IST (17 December 2026, 14:00 UTC). When the countdown reaches zero, the site transitions automatically to let you enter the new interface.",
   },
   {
     question: "What are the fees?",

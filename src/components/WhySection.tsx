@@ -47,14 +47,14 @@ export const WhySection: React.FC = () => {
             tl.fromTo(
               problemText,
               { opacity: 1 },
-              { opacity: 0.45, duration: 0.35, ease: 'power1.out' },
+              { opacity: 0.72, duration: 0.35, ease: 'power1.out' },
               0.15
             );
           }
           if (fixBlock) {
             tl.fromTo(
               fixBlock,
-              { y: 12, opacity: 0.65 },
+              { y: 12, opacity: 0.72 },
               { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out', clearProps: 'transform' },
               0.2
             );
@@ -78,7 +78,7 @@ export const WhySection: React.FC = () => {
       className="w-full bg-[var(--bg)] border-t border-[var(--hairline)] section-spacing"
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 golden-layout-reverse gap-12 lg:gap-16 items-start">
           {/* Sticky Left Column */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <span className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--brand-text)] block mb-3">
@@ -95,11 +95,11 @@ export const WhySection: React.FC = () => {
             </p>
 
             {/* Left-aligned Pill Toggle with sliding indicator */}
-            <div className="mt-8 relative inline-flex p-1 bg-[var(--surface-2)] rounded-full border border-[var(--hairline)]">
+            <div className="mt-8 relative inline-flex p-1 bg-[var(--surface-2)] rounded-full storm-radius-md border border-[var(--hairline)]">
               {/* Sliding cobalt pill background */}
               <div
                 aria-hidden="true"
-                className="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-[var(--brand)] rounded-full transition-transform duration-200"
+                className="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-[var(--brand)] rounded-full storm-radius-sm transition-transform duration-200"
                 style={{
                   transform:
                     selectedAudience === 'clients' ? 'translateX(100%)' : 'translateX(0)',
@@ -109,9 +109,10 @@ export const WhySection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedAudience('freelancers')}
-                className={`relative z-10 w-32 py-2.5 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
+                aria-pressed={selectedAudience === 'freelancers'}
+                className={`relative z-10 w-32 py-2.5 rounded-full storm-radius-sm text-sm font-semibold transition-colors cursor-pointer ${
                   selectedAudience === 'freelancers'
-                    ? 'text-white'
+                    ? 'text-[var(--brand-foreground)]'
                     : 'text-[var(--text-muted)] hover:text-[var(--text)]'
                 }`}
               >
@@ -120,9 +121,10 @@ export const WhySection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedAudience('clients')}
-                className={`relative z-10 w-32 py-2.5 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
+                aria-pressed={selectedAudience === 'clients'}
+                className={`relative z-10 w-32 py-2.5 rounded-full storm-radius-sm text-sm font-semibold transition-colors cursor-pointer ${
                   selectedAudience === 'clients'
-                    ? 'text-white'
+                    ? 'text-[var(--brand-foreground)]'
                     : 'text-[var(--text-muted)] hover:text-[var(--text)]'
                 }`}
               >
@@ -152,7 +154,7 @@ export const WhySection: React.FC = () => {
 
                 {/* Fix rising in */}
                 <div className="fix-block flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-[var(--brand-tint)] text-[var(--brand-text)] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-full storm-radius-xs bg-[var(--brand-tint)] text-[var(--brand-text)] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-3.5 h-3.5 stroke-[2.5]" aria-hidden="true" />
                   </div>
                   <p className="text-[18px] sm:text-[22px] font-semibold text-[var(--text)] leading-[1.4]">
