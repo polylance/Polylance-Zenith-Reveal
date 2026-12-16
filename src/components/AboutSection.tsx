@@ -91,7 +91,7 @@ export const AboutSection: React.FC = () => {
               className="pillar-card apple-card-flat p-8 rounded-[24px] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1"
             >
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[var(--brand-tint)] border border-[var(--brand-border)] flex items-center justify-center mb-6">
+                <div className="w-12 h-12 rounded-2xl storm-radius-md bg-[var(--brand-tint)] border border-[var(--brand-border)] flex items-center justify-center mb-6">
                   {pillar.icon}
                 </div>
                 <h3 className="text-xl font-extrabold text-[var(--text)] mb-3">

@@ -13,7 +13,7 @@ export const FaqSection: React.FC = () => {
       <StormCloudDivider topBg="var(--bg)" bottomBg="var(--bg-alt)" flip />
 
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 section-spacing">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 golden-layout-reverse gap-12 items-start">
           {/* Left Header */}
           <div className="lg:col-span-4 lg:sticky lg:top-28">
             <span className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--brand-text)] block mb-3">
@@ -35,11 +35,11 @@ export const FaqSection: React.FC = () => {
             {FAQ_ITEMS.map((item, idx) => (
               <details
                 key={idx}
-                className="group bg-[var(--surface)] border border-[var(--hairline)] rounded-[24px] overflow-hidden transition-colors"
+                className="group bg-[var(--surface)] border border-[var(--hairline)] rounded-[24px] storm-radius-md overflow-hidden transition-colors"
               >
                 <summary className="flex items-center justify-between gap-4 p-6 sm:p-7 cursor-pointer list-none font-bold text-base sm:text-lg text-[var(--text)] select-none hover:text-[var(--brand-text)] transition-colors">
                   <span>{item.question}</span>
-                  <span className="w-8 h-8 rounded-full bg-[var(--surface-2)] flex items-center justify-center shrink-0 transition-transform duration-200 group-open:rotate-180">
+                  <span className="w-8 h-8 rounded-full storm-radius-sm bg-[var(--surface-2)] flex items-center justify-center shrink-0 transition-transform duration-200 group-open:rotate-180">
                     <ChevronDown className="w-4 h-4 text-[var(--text)]" aria-hidden="true" />
                   </span>
                 </summary>

@@ -37,19 +37,19 @@ export const ClosingSection: React.FC = () => {
       {/* Storm Cloud Ceiling across top of closing band */}
       <div className="storm-only relative w-full overflow-hidden leading-none pointer-events-none" aria-hidden="true">
         <svg viewBox="0 0 1440 96" preserveAspectRatio="none" className="w-full h-[76px] sm:h-[96px] block">
-          <rect width="1440" height="96" fill="#0A0E11" />
+          <rect width="1440" height="96" fill="var(--bg)" />
           <path
             d="M0 0 L1440 0 L1440 44 Q1290 78 1120 52 Q960 88 790 54 Q620 84 460 50 Q280 86 120 48 L0 56 Z"
-            fill="#1B252B"
+            fill="var(--cloud-a)"
           />
           <path
             d="M0 0 L1440 0 L1440 26 Q1310 52 1140 30 Q950 56 760 28 Q570 54 390 26 Q190 50 0 32 Z"
-            fill="#232F36"
+            fill="var(--cloud-b)"
           />
           {hasStruckOnce && (
             <path
               d="M726 12 L714 48 L728 52 L712 88 L720 90 L740 46 L726 42 L738 12 Z"
-              fill="#D8F7DC"
+              fill="var(--accent)"
               className="anim-storm-bolt"
             />
           )}

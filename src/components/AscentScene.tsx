@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback } from 'react';
 import {
-  AMBIENT,
   WAYPOINTS,
   TRAIL_DOTS,
   SUN_ARC_SAMPLES,
@@ -41,7 +40,7 @@ const LIGHTNING_BOLTS: string[] = [
  * update ONLY the sun / eclipse position without re-rendering the scene or layout solver.
  */
 const SunOrb: React.FC<{ isStorm: boolean }> = ({ isStorm }) => {
-  const { progress } = useSunProgress();
+  const progress = useSunProgress();
   const phase = useCountdownPhase();
   const isLive = phase === 'live';
   const { cx, cy } = getSunPosition(progress);
@@ -51,19 +50,19 @@ const SunOrb: React.FC<{ isStorm: boolean }> = ({ isStorm }) => {
       <g className="transition-transform duration-1000" aria-hidden="true">
         {isLive ? (
           <>
-            <circle cx={cx} cy={cy} r="28" fill="#62D26F" fillOpacity="0.22" />
-            <circle cx={cx} cy={cy} r="19" fill="#D8F7DC" stroke="#62D26F" strokeWidth="2.5" />
+            <circle cx={cx} cy={cy} r="28" fill="#4ADE80" fillOpacity="0.20" />
+            <circle cx={cx} cy={cy} r="19" fill="#BBF7D0" stroke="#4ADE80" strokeWidth="2.5" />
           </>
         ) : (
           <>
-            {/* Corona halo (flat ring, zero blur/gradient) */}
-            <circle cx={cx} cy={cy} r="25" fill="#62D26F" fillOpacity="0.16" />
-            <circle cx={cx} cy={cy} r="19" fill="#0D1317" stroke="#62D26F" strokeWidth="2.5" />
+            {/* Analogous indigo-violet eclipse halo (flat ring, zero blur/gradient) */}
+            <circle cx={cx} cy={cy} r="25" fill="#A78BFA" fillOpacity="0.16" />
+            <circle cx={cx} cy={cy} r="19" fill="#0D1119" stroke="#87A2FF" strokeWidth="2.5" />
             {/* Thin inner crescent accent */}
             <path
               d={`M ${cx - 8} ${cy - 10} A 13 13 0 0 1 ${cx + 10} ${cy + 9}`}
               fill="none"
-              stroke="#D8F7DC"
+              stroke="#C7D2FE"
               strokeWidth="1.5"
               strokeLinecap="round"
             />
@@ -339,31 +338,35 @@ export const AscentScene: React.FC<AscentSceneProps> = ({ highlightedConcept }) 
   // Palette switch strictly flat (zero gradients, zero blur)
   const sceneColors = isStorm
     ? {
-        bg: '#0D1317',
-        border: '#26323A',
-        sunTrack: '#26323A',
-        cloudSlow: '#1B252B',
-        cloudMid: '#232F36',
-        cloudFast: '#2C3A42',
-        summitShadow: '#141C21',
-        farRidge: '#1D2A31',
-        midRidge: '#24353A',
-        peakBody: '#2B4A45',
-        peakFacet: '#C9D3D9',
-        nearHill: '#1E4D2B',
-        foreground: '#0F2A1A',
-        pine: '#0A1F13',
-        lake: '#1B252B',
-        lakeShimmer: '#2C3A42',
-        trailDot: '#D8F7DC',
-        ringStroke: '#62D26F',
-        ringFill: '#131B20',
-        ringActiveFill: '#0F2A1A',
-        ringText: '#D8F7DC',
-        coinFill: '#4C8DFF',
-        coinRing: '#62D26F',
-        leaderLine: '#62D26F',
-        beacon: '#62D26F',
+        bg: '#0D1119',
+        border: '#2A3342',
+        sunTrack: '#2A3342',
+        cloudSlow: '#151B26',
+        cloudMid: '#1B2331',
+        cloudFast: '#222C3D',
+        summitShadow: '#131824',
+        farRidge: '#192234',
+        midRidge: '#202C45',
+        peakBody: '#28395E',
+        peakFacet: '#E2E8F0',
+        nearHill: '#182438',
+        foreground: '#101827',
+        pine: '#0B111E',
+        lake: '#162033',
+        lakeShimmer: '#2E3D59',
+        trailDot: '#B6C0D0',
+        ringStroke: '#87A2FF',
+        ringFill: '#11151D',
+        ringActiveFill: '#87A2FF',
+        ringText: '#F1F4F9',
+        coinFill: '#A78BFA',
+        coinRing: '#F1F4F9',
+        leaderLine: '#87A2FF',
+        beacon: '#A78BFA',
+        bird: '#627187',
+        mist: '#627187',
+        rain: '#8995A8',
+        bolt: '#C7D2FE',
       }
     : {
         bg: '#F5F7FB',
@@ -391,6 +394,10 @@ export const AscentScene: React.FC<AscentSceneProps> = ({ highlightedConcept }) 
         coinRing: '#FFFFFF',
         leaderLine: '#0047AB',
         beacon: '#1F6BFF',
+        bird: '#64748B',
+        mist: '#8E9DA7',
+        rain: '#C9D3D9',
+        bolt: '#D8F7DC',
       };
 
   const handleSelectWaypoint = (wp: WaypointConfig) => {
@@ -406,15 +413,15 @@ export const AscentScene: React.FC<AscentSceneProps> = ({ highlightedConcept }) 
       {activeWaypoint && (
         <div
           role="status"
-          className="px-3.5 py-2.5 rounded-2xl bg-[var(--surface)] border border-[var(--hairline)] flex items-start justify-between gap-2.5 text-xs shadow-xs"
+          className="px-3.5 py-2.5 rounded-2xl storm-radius-md bg-[var(--surface)] border border-[var(--hairline)] flex items-start justify-between gap-2.5 text-xs shadow-xs"
         >
           <div className="flex items-start gap-2 min-w-0">
             <span
-              className="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5"
+              className="w-5 h-5 rounded-full storm-radius-xs flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5"
               style={{
-                backgroundColor: isStorm ? '#0F2A1A' : '#EFF6FF',
-                color: isStorm ? '#D8F7DC' : '#0047AB',
-                border: `1px solid ${isStorm ? '#2F7D3F' : 'rgba(0,71,171,0.25)'}`,
+                backgroundColor: 'var(--brand-tint)',
+                color: 'var(--brand-text)',
+                border: '1px solid var(--brand-border)',
               }}
             >
               {activeWaypoint.id}
@@ -440,7 +447,7 @@ export const AscentScene: React.FC<AscentSceneProps> = ({ highlightedConcept }) 
         ref={panelRef}
         data-ambient-paused={effectiveAmbientPaused ? 'true' : 'false'}
         data-scene-panel="true"
-        className="relative w-full h-[350px] sm:h-[450px] lg:h-[465px] rounded-[28px] border overflow-hidden select-none"
+        className="relative w-full h-[350px] sm:h-[450px] lg:h-[465px] rounded-[28px] storm-radius-lg border overflow-hidden select-none"
         style={{
           backgroundColor: sceneColors.bg,
           borderColor: sceneColors.border,
@@ -464,9 +471,9 @@ export const AscentScene: React.FC<AscentSceneProps> = ({ highlightedConcept }) 
               height="64"
               patternUnits="userSpaceOnUse"
             >
-              <line x1="12" y1="4" x2="6" y2="26" stroke="#C9D3D9" strokeWidth="1" strokeOpacity="0.22" />
-              <line x1="30" y1="22" x2="24" y2="46" stroke="#C9D3D9" strokeWidth="1" strokeOpacity="0.18" />
-              <line x1="20" y1="42" x2="14" y2="62" stroke="#C9D3D9" strokeWidth="1" strokeOpacity="0.16" />
+              <line x1="12" y1="4" x2="6" y2="26" stroke={sceneColors.rain} strokeWidth="1" strokeOpacity="0.20" />
+              <line x1="30" y1="22" x2="24" y2="46" stroke={sceneColors.rain} strokeWidth="1" strokeOpacity="0.16" />
+              <line x1="20" y1="42" x2="14" y2="62" stroke={sceneColors.rain} strokeWidth="1" strokeOpacity="0.14" />
             </pattern>
           </defs>
 
@@ -531,13 +538,13 @@ export const AscentScene: React.FC<AscentSceneProps> = ({ highlightedConcept }) 
                   y="0"
                   width={SVG_VIEW_WIDTH}
                   height={SVG_VIEW_HEIGHT}
-                  fill="#D8F7DC"
+                  fill={sceneColors.bolt}
                   className="anim-storm-panel-flash"
                 />
                 <path
                   key={strikeState.id}
                   d={LIGHTNING_BOLTS[strikeState.boltIdx]}
-                  fill="#D8F7DC"
+                  fill={sceneColors.bolt}
                   className="anim-storm-bolt"
                 />
               </g>
@@ -548,7 +555,7 @@ export const AscentScene: React.FC<AscentSceneProps> = ({ highlightedConcept }) 
               data-ambient="bird-a"
               className="anim-bird-a"
               fill="none"
-              stroke={isStorm ? '#8E9DA7' : '#64748B'}
+              stroke={sceneColors.bird}
               strokeWidth="1.6"
               strokeLinecap="round"
             >
@@ -591,13 +598,13 @@ export const AscentScene: React.FC<AscentSceneProps> = ({ highlightedConcept }) 
                 <g data-ambient="storm-mist-a" className="anim-storm-mist-a">
                   <path
                     d="M-30,292 Q90,278 210,290 Q320,302 440,288 L590,294 L590,322 L-30,322 Z"
-                    fill="#8E9DA7"
+                    fill={sceneColors.mist}
                   />
                 </g>
                 <g data-ambient="storm-mist-b" className="anim-storm-mist-b">
                   <path
                     d="M-20,356 Q120,342 260,356 Q410,368 580,350 L580,378 L-20,378 Z"
-                    fill="#8E9DA7"
+                    fill={sceneColors.mist}
                   />
                 </g>
 
@@ -689,59 +696,59 @@ export const AscentScene: React.FC<AscentSceneProps> = ({ highlightedConcept }) 
               aria-label={`Step ${wp.id}: ${wp.label}`}
               aria-pressed={activeWaypoint?.id === wp.id}
               onClick={() => handleSelectWaypoint(wp)}
-              style={{
-                left: `${px.x}px`,
-                top: `${px.y}px`,
-                backgroundColor: isHighlighted ? sceneColors.ringStroke : sceneColors.ringFill,
-                borderColor: sceneColors.ringStroke,
-                color: isHighlighted ? (isStorm ? '#0A0E11' : '#FFFFFF') : sceneColors.ringText,
-              }}
-              className="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full border-2 flex items-center justify-center text-[11px] font-extrabold font-tabular cursor-pointer transition-colors shadow-xs z-20"
-            >
-              {wp.id}
-            </button>
-          );
-        })}
-
-        {/* Floating Non-Overlapping Label Pills (>= 480px panel width) */}
-        {!isCompactMobile &&
-          WAYPOINTS.map((wp) => {
-            const placed = placements.find((p) => p.id === wp.id);
-            const isHighlighted = activeWaypoint?.id === wp.id || conceptWpId === wp.id;
-            const left = placed ? placed.pillRect.x1 : 24;
-            const top = placed ? placed.pillRect.y1 : 24;
-
-            return (
-              <button
-                key={`pill-${wp.id}`}
-                ref={(el) => {
-                  pillMeasureRefs.current[wp.id] = el;
-                }}
-                type="button"
-                data-waypoint-label={wp.id}
-                onClick={() => handleSelectWaypoint(wp)}
                 style={{
-                  left: `${left}px`,
-                  top: `${top}px`,
+                  left: `${px.x}px`,
+                  top: `${px.y}px`,
+                  backgroundColor: isHighlighted ? sceneColors.ringStroke : sceneColors.ringFill,
+                  borderColor: sceneColors.ringStroke,
+                  color: isHighlighted ? (isStorm ? '#0B1020' : '#FFFFFF') : sceneColors.ringText,
                 }}
-                className={`absolute z-10 h-7 px-2.5 rounded-full border text-[11.5px] font-bold tracking-tight whitespace-nowrap flex items-center gap-1.5 cursor-pointer transition-colors ${
-                  isHighlighted
-                    ? 'bg-[var(--brand)] text-white border-[var(--brand)]'
-                    : 'bg-[var(--surface)] text-[var(--text)] border-[var(--hairline)] hover:border-[var(--brand-text)]'
-                }`}
+                className="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full border-2 flex items-center justify-center text-[11px] font-extrabold font-tabular cursor-pointer transition-colors shadow-xs z-20"
               >
-                <span
-                  className="text-[10px] font-extrabold font-tabular"
-                  style={{
-                    color: isHighlighted ? '#FFFFFF' : 'var(--brand-text)',
-                  }}
-                >
-                  {wp.id}.
-                </span>
-                <span>{wp.label}</span>
+                {wp.id}
               </button>
             );
           })}
+
+          {/* Floating Non-Overlapping Label Pills (>= 480px panel width) */}
+          {!isCompactMobile &&
+            WAYPOINTS.map((wp) => {
+              const placed = placements.find((p) => p.id === wp.id);
+              const isHighlighted = activeWaypoint?.id === wp.id || conceptWpId === wp.id;
+              const left = placed ? placed.pillRect.x1 : 24;
+              const top = placed ? placed.pillRect.y1 : 24;
+
+              return (
+                <button
+                  key={`pill-${wp.id}`}
+                  ref={(el) => {
+                    pillMeasureRefs.current[wp.id] = el;
+                  }}
+                  type="button"
+                  data-waypoint-label={wp.id}
+                  onClick={() => handleSelectWaypoint(wp)}
+                  style={{
+                    left: `${left}px`,
+                    top: `${top}px`,
+                  }}
+                  className={`absolute z-10 h-7 px-2.5 rounded-full storm-radius-sm border text-[11.5px] font-bold tracking-tight whitespace-nowrap flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    isHighlighted
+                      ? 'bg-[var(--brand)] text-[var(--brand-foreground)] border-[var(--brand)]'
+                      : 'bg-[var(--surface)] text-[var(--text)] border-[var(--hairline)] hover:border-[var(--brand-text)]'
+                  }`}
+                >
+                  <span
+                    className="text-[10px] font-extrabold font-tabular"
+                    style={{
+                      color: isHighlighted ? 'var(--brand-foreground)' : 'var(--brand-text)',
+                    }}
+                  >
+                    {wp.id}.
+                  </span>
+                  <span>{wp.label}</span>
+                </button>
+              );
+            })}
 
         {/* Hidden measurer pills on compact screens so resize transition stays instantaneous */}
         {isCompactMobile && (
@@ -767,7 +774,7 @@ export const AscentScene: React.FC<AscentSceneProps> = ({ highlightedConcept }) 
           <button
             type="button"
             onClick={handlePlayJourney}
-            className="h-8 px-3.5 rounded-full bg-[var(--surface)] border border-[var(--hairline)] text-[12px] font-semibold text-[var(--text)] hover:border-[var(--brand-text)] inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
+            className="h-8 px-3.5 rounded-full storm-radius-sm bg-[var(--surface)] border border-[var(--hairline)] text-[12px] font-semibold text-[var(--text)] hover:border-[var(--brand-text)] inline-flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
           >
             {isPlayingJourney ? (
               <>
@@ -788,7 +795,7 @@ export const AscentScene: React.FC<AscentSceneProps> = ({ highlightedConcept }) 
               onClick={() => triggerLightning(false)}
               aria-label="Trigger summit lightning strike"
               title="Trigger summit lightning"
-              className="w-8 h-8 rounded-full bg-[var(--surface)] border border-[var(--hairline)] text-[var(--green-300)] hover:border-[var(--green-300)] inline-flex items-center justify-center cursor-pointer shadow-xs"
+              className="w-8 h-8 rounded-full storm-radius-sm bg-[var(--surface)] border border-[var(--hairline)] text-[var(--brand-hi)] hover:border-[var(--brand-hi)] inline-flex items-center justify-center cursor-pointer shadow-xs transition-colors"
             >
               <Zap className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
@@ -801,7 +808,7 @@ export const AscentScene: React.FC<AscentSceneProps> = ({ highlightedConcept }) 
           onClick={togglePause}
           aria-pressed={isPausedByUser}
           aria-label={isPausedByUser ? 'Resume scene motion' : 'Pause scene motion'}
-          className="absolute bottom-3.5 right-4 z-30 h-8 w-8 rounded-full bg-[var(--surface)] border border-[var(--hairline)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--brand-text)] flex items-center justify-center cursor-pointer shadow-xs"
+          className="absolute bottom-3.5 right-4 z-30 h-8 w-8 rounded-full storm-radius-sm bg-[var(--surface)] border border-[var(--hairline)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--brand-text)] flex items-center justify-center cursor-pointer shadow-xs transition-colors"
         >
           {isPausedByUser ? (
             <Sun className="w-3.5 h-3.5 text-[var(--brand-text)]" aria-hidden="true" />
@@ -825,15 +832,15 @@ export const AscentScene: React.FC<AscentSceneProps> = ({ highlightedConcept }) 
                 type="button"
                 data-waypoint-legend-item={wp.id}
                 onClick={() => handleSelectWaypoint(wp)}
-                className={`px-2.5 py-2 rounded-xl border text-left text-[11.5px] font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                className={`px-2.5 py-2 rounded-xl storm-radius-sm border text-left text-[11.5px] font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                   isSelected
-                    ? 'bg-[var(--brand)] text-white border-[var(--brand)]'
+                    ? 'bg-[var(--brand)] text-[var(--brand-foreground)] border-[var(--brand)]'
                     : 'bg-[var(--surface)] text-[var(--text)] border-[var(--hairline)]'
                 }`}
               >
                 <span
                   className="font-extrabold font-tabular shrink-0"
-                  style={{ color: isSelected ? '#FFFFFF' : 'var(--brand-text)' }}
+                  style={{ color: isSelected ? 'var(--brand-foreground)' : 'var(--brand-text)' }}
                 >
                   {wp.id}.
                 </span>

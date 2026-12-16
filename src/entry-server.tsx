@@ -115,7 +115,7 @@ export function render() {
         description:
           'PolyLance Zenith (formerly PolyLance) launches its redesigned Polygon freelancing interface at polylancezenith.com on 17 December 2026.',
         image: BRAND.seo.ogImage,
-        startDate: '2026-12-17T00:00:00+05:30',
+        startDate: '2026-12-17T19:30:00+05:30',
         eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
         eventStatus: 'https://schema.org/EventScheduled',
         location: {

@@ -32,12 +32,12 @@ export const StormCloudDivider: React.FC<StormCloudDividerProps> = ({
         {/* Layer 1: Upper flat thundercloud silhouette */}
         <path
           d="M0 54 Q110 14 230 44 Q330 6 480 42 Q610 10 760 40 Q900 12 1040 46 Q1180 16 1320 44 L1440 34 L1440 104 L0 104 Z"
-          fill="#1B252B"
+          fill="var(--cloud-a)"
         />
         {/* Layer 2: Lower flat storm cloud shelf */}
         <path
           d="M0 74 Q140 44 290 68 Q430 34 590 66 Q730 40 890 68 Q1060 36 1230 66 Q1350 48 1440 62 L1440 104 L0 104 Z"
-          fill="#232F36"
+          fill="var(--cloud-b)"
         />
         {/* Section surface cap */}
         <path

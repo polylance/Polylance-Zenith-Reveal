@@ -34,7 +34,7 @@ export const RevealText: React.FC<RevealTextProps> = ({
 
         gsap.fromTo(
           wordEls,
-          { opacity: 0.18 },
+          { opacity: 0.64 },
           {
             opacity: 1,
             stagger: 0.08,

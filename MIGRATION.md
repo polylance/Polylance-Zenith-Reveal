@@ -69,9 +69,9 @@ Verify before and during the cutover:
 
 ---
 
-## 4. Reveal Day Cutover Plan (17 December 2026, 12:00 AM IST)
+## 4. Reveal Day Cutover Plan (17 December 2026, 7:30 PM IST)
 
-**Exact UTC Instant:** `2026-12-16T18:30:00Z`
+**Exact UTC Instant:** `2026-12-17T14:00:00Z`
 
 ### Step 1: Automatic Client-Side Transition
 At the exact second, the reveal page automatically:

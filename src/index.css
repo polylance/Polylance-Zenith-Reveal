@@ -23,6 +23,33 @@
    Site-Wide Theme Custom Properties (Light & Storm)
    ========================================================================== */
 
+:root {
+  /* Golden Ratio & Fibonacci Spacing System (phi = 1.6180339887) */
+  --space-1: 3px;
+  --space-2: 5px;
+  --space-3: 8px;
+  --space-4: 13px;
+  --space-5: 21px;
+  --space-6: 34px;
+  --space-7: 55px;
+  --space-8: 89px;
+  --space-9: 144px;
+
+  /* Fibonacci Border Radius Scale */
+  --radius-xs: 5px;
+  --radius-sm: 8px;
+  --radius-md: 13px;
+  --radius-lg: 21px;
+  --radius-xl: 34px;
+
+  /* Motion & Micro-Interaction Tokens */
+  --duration-fast: 130ms;
+  --duration-normal: 210ms;
+  --duration-slow: 340ms;
+  --duration-emphasis: 550ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 :root,
 :root[data-theme="light"] {
   --bg: #FFFFFF;
@@ -38,6 +65,7 @@
 
   --brand: #0047AB;
   --brand-hover: #00388A;
+  --brand-foreground: #FFFFFF;
   --brand-hi: #1F6BFF;
   --brand-text: #0047AB;
   --brand-tint: #EFF6FF;
@@ -69,47 +97,96 @@
 }
 
 :root[data-theme="storm"] {
-  --bg: #0A0E11;
-  --bg-alt: #0F1519;
-  --surface: #131B20;
-  --surface-2: #1A242A;
-  --surface-hover: #1A242A;
-  --hairline: #26323A;
+  color-scheme: dark;
 
-  --text: #EAF0F3;
-  --text-muted: #A3B1BA;
-  --text-subtle: #8E9DA7;
+  /* Core Dark Mode Colour Architecture (60% dark neutral / 30% surfaces / <=10% accent) */
+  --background: #0B0D12;
+  --background-subtle: #0E1117;
 
-  --brand: #0047AB;
-  --brand-hover: #00388A;
-  --brand-hi: #4C8DFF;
-  --brand-text: #4C8DFF;
-  --brand-tint: #132236;
-  --brand-border: rgba(76, 141, 255, 0.34);
+  --surface: #11151D;
+  --surface-elevated: #171D28;
+  --surface-hover: #1C2432;
 
-  --green-900: #0F2A1A;
-  --green-700: #1E4D2B;
-  --green-500: #2F7D3F;
-  --green-300: #62D26F;
-  --green-100: #D8F7DC;
-  --green-border: #2F7D3F;
+  --border: #2A3342;
+  --border-subtle: #202734;
+  --border-strong: #627187;
 
-  --maint-bg: #231814;
-  --maint-border: rgba(255, 140, 77, 0.36);
-  --maint-icon: #FF8C4D;
-  --maint-text: #FFD5BD;
+  --text-primary: #F1F4F9;
+  --text-secondary: #B6C0D0;
+  --text-muted-token: #8995A8;
 
-  --danger-bg: #2D1418;
-  --danger-border: rgba(252, 165, 165, 0.32);
-  --danger-text: #FCA5A5;
+  /* Analogous Blue -> Indigo -> Violet Accent Harmony + PolyLance Cobalt (#0047AB) bridge */
+  --primary: #87A2FF;
+  --primary-hover: #A0B5FF;
+  --primary-active: #6C8BF0;
+  --primary-foreground: #0B1020;
 
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.40), 0 8px 24px rgba(0, 0, 0, 0.28);
-  --card-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.45), 0 14px 34px rgba(0, 0, 0, 0.36);
+  --accent: #A78BFA;
+  --focus-ring: #87A2FF;
 
-  --scene-bg: #0D1317;
-  --cloud-a: #1B252B;
-  --cloud-b: #232F36;
-  --chip-bg: #131B20;
+  --success: #4ADE80;
+  --warning: #FBBF24;
+  --error: #FB7185;
+  --info: #60A5FA;
+
+  --overlay: rgba(0, 0, 0, 0.65);
+
+  /* Canonical PolyLance Cobalt Dark-Mode Surface Anchor */
+  --brand-cobalt-surface: #0F2147;
+  --brand-cobalt-border: rgba(135, 162, 255, 0.32);
+
+  /* Site Semantic Variable Bindings */
+  --bg: var(--background);
+  --bg-alt: var(--background-subtle);
+  --surface-2: var(--surface-elevated);
+  --hairline: var(--border);
+
+  --text: var(--text-primary);
+  --text-muted: var(--text-secondary);
+  --text-subtle: var(--text-muted-token);
+
+  --brand: var(--primary);
+  --brand-hover: var(--primary-hover);
+  --brand-foreground: var(--primary-foreground);
+  --brand-hi: var(--accent);
+  --brand-text: var(--primary);
+  --brand-tint: rgba(135, 162, 255, 0.12);
+  --brand-border: rgba(135, 162, 255, 0.30);
+
+  --green-900: rgba(74, 222, 128, 0.12);
+  --green-700: #166534;
+  --green-500: #22C55E;
+  --green-300: var(--success);
+  --green-100: #BBF7D0;
+  --green-border: rgba(74, 222, 128, 0.34);
+
+  --maint-bg: rgba(251, 191, 36, 0.08);
+  --maint-border: rgba(251, 191, 36, 0.30);
+  --maint-icon: var(--warning);
+  --maint-text: #FDE68A;
+
+  --danger-bg: rgba(251, 113, 133, 0.12);
+  --danger-border: rgba(251, 113, 133, 0.34);
+  --danger-text: #FECDD3;
+
+  /* Tonal elevation + crisp 1px inner edge rather than heavy shadows */
+  --card-shadow: 0 1px 0 rgba(241, 244, 249, 0.03) inset, 0 2px 6px rgba(0, 0, 0, 0.28);
+  --card-shadow-md: 0 1px 0 rgba(241, 244, 249, 0.04) inset, 0 10px 28px rgba(0, 0, 0, 0.36);
+
+  --scene-bg: #0D1119;
+  --cloud-a: #151B26;
+  --cloud-b: #1B2331;
+  --cloud-c: #222C3D;
+  --chip-bg: var(--surface);
+}
+
+/* Perceptually uniform OKLCH surface & accent refinement where supported */
+@supports (color: oklch(0.5 0.1 260)) {
+  :root[data-theme="storm"] {
+    --surface-hover: oklch(0.25 0.024 260);
+    --primary-hover: oklch(0.79 0.125 268);
+    --primary-active: oklch(0.67 0.155 268);
+  }
 }
 
 @layer base {
@@ -138,8 +215,9 @@
 
 :root[data-theme="storm"] .brand-logo-tile {
   background-color: #FFFFFF;
-  border-radius: 10px;
-  padding: 6px;
+  border-radius: var(--radius-sm);
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 /* Storm-only / Light-only helpers for static SVG dividers and atmospheric elements */
@@ -172,25 +250,118 @@
   }
 }
 
+/* Storm: Fibonacci fluid section rhythm */
+:root[data-theme="storm"] .section-spacing {
+  padding-top: clamp(var(--space-7), 7vw, var(--space-8));
+  padding-bottom: clamp(var(--space-7), 7vw, var(--space-8));
+}
+
+/* Storm: Golden Ratio (61.8% / 38.2%) asymmetric desktop grids */
+@media (min-width: 1024px) {
+  :root[data-theme="storm"] .golden-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  :root[data-theme="storm"] .golden-layout-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.618fr) minmax(480px, 1fr);
+    gap: var(--space-6);
+  }
+
+  :root[data-theme="storm"] .golden-layout-reverse {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+    gap: var(--space-6);
+  }
+
+  :root[data-theme="storm"] .golden-layout > *,
+  :root[data-theme="storm"] .golden-layout-hero > *,
+  :root[data-theme="storm"] .golden-layout-reverse > * {
+    grid-column: auto !important;
+  }
+}
+
+/* Storm: Fibonacci radii & tonal elevation overrides (Light mode untouched) */
+:root[data-theme="storm"] .storm-radius-sm {
+  border-radius: var(--radius-sm);
+}
+:root[data-theme="storm"] .storm-radius-md {
+  border-radius: var(--radius-md);
+}
+:root[data-theme="storm"] .storm-radius-lg {
+  border-radius: var(--radius-lg);
+}
+:root[data-theme="storm"] .storm-radius-xl {
+  border-radius: var(--radius-xl);
+}
+
+/* Accessible keyboard focus rings in Storm mode */
+:root[data-theme="storm"] a:focus-visible,
+:root[data-theme="storm"] button:focus-visible,
+:root[data-theme="storm"] summary:focus-visible,
+:root[data-theme="storm"] input:focus-visible,
+:root[data-theme="storm"] [tabindex]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 .apple-card-flat {
   background-color: var(--surface);
   border: 1px solid var(--hairline);
   box-shadow: var(--card-shadow);
 }
 
-.btn-pill-primary {
-  background-color: var(--brand);
-  color: #FFFFFF;
-  border-radius: 9999px;
-  transition: transform 160ms ease, background-color 160ms ease;
+:root[data-theme="storm"] .apple-card-flat {
+  border-radius: var(--radius-lg);
+  transition: transform var(--duration-normal) var(--ease-standard),
+    border-color var(--duration-normal) var(--ease-standard),
+    background-color var(--duration-normal) var(--ease-standard);
 }
 
-.btn-pill-primary:hover {
+:root[data-theme="storm"] .apple-card-flat:hover {
+  border-color: var(--border-strong);
+}
+
+:root[data-theme="storm"] .storm-surface-elevated {
+  background-color: var(--surface-elevated);
+}
+
+:root[data-theme="storm"] .storm-countdown-card {
+  background-color: var(--brand-cobalt-surface) !important;
+  border-color: var(--brand-cobalt-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 0 rgba(135, 162, 255, 0.14) inset, 0 12px 32px rgba(0, 0, 0, 0.36);
+}
+
+:root[data-theme="storm"] .storm-countdown-card--closing {
+  border-radius: var(--radius-xl);
+}
+
+.btn-pill-primary {
+  background-color: var(--brand);
+  color: var(--brand-foreground);
+  border-radius: 9999px;
+  transition: transform var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-normal) var(--ease-standard);
+}
+
+.btn-pill-primary:hover:not(:disabled) {
   background-color: var(--brand-hover);
 }
 
-.btn-pill-primary:active {
+.btn-pill-primary:active:not(:disabled) {
   transform: scale(0.98);
+}
+
+:root[data-theme="storm"] .btn-pill-primary {
+  border-radius: var(--radius-md);
+  font-weight: 700;
+}
+
+:root[data-theme="storm"] .btn-pill-primary:active:not(:disabled) {
+  background-color: var(--primary-active);
 }
 
 .btn-pill-secondary {
@@ -198,16 +369,51 @@
   color: var(--text);
   border: 1px solid var(--hairline);
   border-radius: 9999px;
-  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+  transition: transform var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-normal) var(--ease-standard),
+    border-color var(--duration-normal) var(--ease-standard);
 }
 
-.btn-pill-secondary:hover {
+.btn-pill-secondary:hover:not(:disabled) {
   background-color: var(--surface-hover);
   border-color: var(--text-subtle);
 }
 
-.btn-pill-secondary:active {
+.btn-pill-secondary:active:not(:disabled) {
   transform: scale(0.98);
+}
+
+:root[data-theme="storm"] .btn-pill-secondary {
+  background-color: var(--surface-elevated);
+  border-color: var(--border);
+  border-radius: var(--radius-md);
+}
+
+:root[data-theme="storm"] .btn-pill-secondary:hover:not(:disabled) {
+  background-color: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+:root[data-theme="storm"] .storm-input {
+  background-color: var(--surface-elevated);
+  border-color: var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  transition: border-color var(--duration-normal) var(--ease-standard),
+    background-color var(--duration-normal) var(--ease-standard);
+}
+
+:root[data-theme="storm"] .storm-input:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+:root[data-theme="storm"] .storm-input:focus {
+  border-color: var(--focus-ring);
+}
+
+:root[data-theme="storm"] .storm-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* ==========================================================================
@@ -322,6 +528,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --duration-emphasis: 0ms;
+  }
+
   [data-ambient],
   .anim-cloud-slow,
   .anim-cloud-mid,

@@ -61,7 +61,7 @@ export const HeroSection: React.FC = () => {
       desc: 'Highlights the four milestone steps along the trail',
     },
     {
-      id: 'coin',
+      id: 'milestones',
       label: 'USDC / POL',
       desc: 'Highlights the payment coin and settlement stack',
     },
@@ -89,25 +89,25 @@ export const HeroSection: React.FC = () => {
         <svg viewBox="0 0 1440 160" preserveAspectRatio="none" className="w-full h-[120px] sm:h-[150px] block">
           <path
             d="M0 0 L1440 0 L1440 62 Q1260 110 1060 72 Q860 120 660 74 Q460 118 260 70 Q120 104 0 68 Z"
-            fill="#1B252B"
-            fillOpacity="0.48"
+            fill="var(--cloud-a)"
+            fillOpacity="0.62"
           />
           <rect
             data-ambient="storm-ceiling"
             width="1440"
             height="140"
-            fill="#D8F7DC"
+            fill="var(--accent)"
             className="anim-storm-ceiling"
           />
         </svg>
       </div>
 
       <div className="relative z-10 max-w-[1280px] mx-auto w-full px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_490px] xl:grid-cols-[minmax(0,1.12fr)_530px] gap-7 lg:gap-9 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_490px] xl:grid-cols-[minmax(0,1.12fr)_530px] golden-layout-hero gap-7 lg:gap-9 items-center">
           {/* Left Column */}
           <div ref={heroTextRef} className="flex flex-col items-start min-w-0">
             {/* Eyebrow chip (no "new name" wording) */}
-            <div className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold bg-[var(--brand-tint)] text-[var(--brand-text)] border border-[var(--brand-border)] mb-4">
+            <div className="inline-flex items-center px-3.5 py-1 rounded-full storm-radius-sm text-xs font-semibold bg-[var(--brand-tint)] text-[var(--brand-text)] border border-[var(--brand-border)] mb-4">
               Reveal · 17 December 2026
             </div>
 
@@ -150,9 +150,9 @@ export const HeroSection: React.FC = () => {
                     onClick={() =>
                       setHighlightedConcept((prev) => (prev === chip.id ? null : chip.id))
                     }
-                    className={`min-h-[34px] px-3.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                    className={`min-h-[34px] px-3.5 py-1 rounded-full storm-radius-sm text-xs font-semibold border transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[var(--brand)] text-white border-[var(--brand)]'
+                        ? 'bg-[var(--brand)] text-[var(--brand-foreground)] border-[var(--brand)]'
                         : 'bg-[var(--surface)] text-[var(--text)] border-[var(--hairline)] hover:border-[var(--brand-text)] hover:text-[var(--brand-text)]'
                     }`}
                   >

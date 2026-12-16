@@ -53,7 +53,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] selection:bg-[#0047AB] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] selection:bg-[var(--brand)] selection:text-[var(--brand-foreground)]">
       {/* 2px Fixed Top Scroll Progress Bar */}
       <div
         ref={progressBarRef}

@@ -51,21 +51,21 @@ export const ComingSection: React.FC = () => {
     switch (id) {
       case 'cleaner-interface':
         return (
-          <div className="w-full max-w-md mx-auto p-6 bg-[var(--surface)] rounded-3xl border border-[var(--hairline)] shadow-sm">
+          <div className="w-full max-w-md mx-auto p-6 bg-[var(--surface)] rounded-3xl storm-radius-lg border border-[var(--hairline)] shadow-sm">
             <div className="pb-3 border-b-2 border-[var(--brand-text)] mb-5 flex items-center justify-between">
               <div className="w-28 h-3 bg-[var(--text)] rounded-full" />
               <div className="w-12 h-3 bg-[var(--brand-tint)] rounded-full" />
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <div className="h-24 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline)] p-3 flex flex-col justify-between transition-transform duration-300">
+              <div className="h-24 rounded-2xl storm-radius-md bg-[var(--surface-2)] border border-[var(--hairline)] p-3 flex flex-col justify-between transition-transform duration-300">
                 <div className="w-8 h-8 rounded-full bg-[var(--brand-tint)]" />
                 <div className="w-20 h-2 bg-[var(--text-subtle)]/40 rounded-full" />
               </div>
-              <div className="h-24 rounded-2xl bg-[var(--surface-2)] border border-[var(--hairline)] p-3 flex flex-col justify-between transition-transform duration-300">
+              <div className="h-24 rounded-2xl storm-radius-md bg-[var(--surface-2)] border border-[var(--hairline)] p-3 flex flex-col justify-between transition-transform duration-300">
                 <div className="w-8 h-8 rounded-full bg-[var(--brand-tint)]" />
                 <div className="w-16 h-2 bg-[var(--text-subtle)]/40 rounded-full" />
               </div>
-              <div className="col-span-2 h-16 rounded-2xl bg-[var(--brand-tint)] border border-[var(--brand-border)] p-3 flex items-center gap-3">
+              <div className="col-span-2 h-16 rounded-2xl storm-radius-md bg-[var(--brand-tint)] border border-[var(--brand-border)] p-3 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-[var(--brand)]" />
                 <div className="flex-1 space-y-2">
                   <div className="w-32 h-2.5 bg-[var(--brand-text)]/50 rounded-full" />
@@ -78,18 +78,18 @@ export const ComingSection: React.FC = () => {
 
       case 'smarter-search':
         return (
-          <div className="w-full max-w-md mx-auto p-6 bg-[var(--surface)] rounded-3xl border border-[var(--hairline)] shadow-sm">
+          <div className="w-full max-w-md mx-auto p-6 bg-[var(--surface)] rounded-3xl storm-radius-lg border border-[var(--hairline)] shadow-sm">
             <div className="flex flex-wrap gap-2 mb-5">
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--brand)] text-white">
+              <span className="px-3 py-1 rounded-full storm-radius-sm text-xs font-semibold bg-[var(--brand)] text-[var(--brand-foreground)]">
                 Fixed Budget
               </span>
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--brand)] text-white">
+              <span className="px-3 py-1 rounded-full storm-radius-sm text-xs font-semibold bg-[var(--brand)] text-[var(--brand-foreground)]">
                 Escrow Ready
               </span>
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--surface-2)] text-[var(--text-muted)] border border-[var(--hairline)]">
+              <span className="px-3 py-1 rounded-full storm-radius-sm text-xs font-semibold bg-[var(--surface-2)] text-[var(--text-muted)] border border-[var(--hairline)]">
                 Milestones
               </span>
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--surface-2)] text-[var(--text-muted)] border border-[var(--hairline)]">
+              <span className="px-3 py-1 rounded-full storm-radius-sm text-xs font-semibold bg-[var(--surface-2)] text-[var(--text-muted)] border border-[var(--hairline)]">
                 Polygon
               </span>
             </div>
@@ -152,28 +152,28 @@ export const ComingSection: React.FC = () => {
 
       case 'smoother-wallet':
         return (
-          <div className="w-full max-w-md mx-auto p-8 bg-[var(--surface)] rounded-3xl border border-[var(--hairline)] shadow-sm">
+          <div className="w-full max-w-md mx-auto p-8 bg-[var(--surface)] rounded-3xl storm-radius-lg border border-[var(--hairline)] shadow-sm">
             <div className="flex items-center justify-between relative">
               <div className="absolute top-5 left-8 right-8 h-1 bg-[var(--hairline)] z-0">
                 <div className="w-full h-full bg-[var(--brand)] rounded-full" />
               </div>
 
               <div className="relative z-10 flex flex-col items-center gap-2">
-                <div className="w-10 h-10 rounded-full bg-[var(--brand)] text-white flex items-center justify-center font-bold text-sm">
+                <div className="w-10 h-10 rounded-full bg-[var(--brand)] text-[var(--brand-foreground)] flex items-center justify-center font-bold text-sm">
                   1
                 </div>
                 <span className="text-xs font-semibold text-[var(--text)]">Connect</span>
               </div>
 
               <div className="relative z-10 flex flex-col items-center gap-2">
-                <div className="w-10 h-10 rounded-full bg-[var(--brand)] text-white flex items-center justify-center font-bold text-sm">
+                <div className="w-10 h-10 rounded-full bg-[var(--brand)] text-[var(--brand-foreground)] flex items-center justify-center font-bold text-sm">
                   2
                 </div>
                 <span className="text-xs font-semibold text-[var(--text)]">Approve</span>
               </div>
 
               <div className="relative z-10 flex flex-col items-center gap-2">
-                <div className="w-10 h-10 rounded-full bg-[#047857] text-white flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-[var(--green-500)] text-[var(--brand-foreground)] flex items-center justify-center">
                   <Check className="w-5 h-5 stroke-[2.5]" aria-hidden="true" />
                 </div>
                 <span className="text-xs font-semibold text-[var(--green-300)]">Done</span>
@@ -227,7 +227,7 @@ export const ComingSection: React.FC = () => {
         </div>
 
         {/* Desktop Sticky Two-Column Stage */}
-        <div ref={stageRef} className="hidden lg:grid grid-cols-12 gap-12 items-start min-h-[105vh] relative">
+        <div ref={stageRef} className="hidden lg:grid grid-cols-12 golden-layout-reverse gap-12 items-start min-h-[105vh] relative">
           <div className="col-span-5 sticky top-28 space-y-6">
             {UPCOMING_FEATURES.map((feat: UpcomingFeature, idx: number) => {
               const isActive = activeStepIndex === idx;
@@ -236,7 +236,8 @@ export const ComingSection: React.FC = () => {
                   key={feat.id}
                   type="button"
                   onClick={() => setActiveStepIndex(idx)}
-                  className={`w-full text-left transition-colors duration-300 cursor-pointer block p-5 rounded-2xl border ${
+                  aria-current={isActive ? 'step' : undefined}
+                  className={`w-full text-left transition-colors duration-300 cursor-pointer block p-5 rounded-2xl storm-radius-md border ${
                     isActive
                       ? 'bg-[var(--surface)] border-[var(--hairline)] shadow-sm'
                       : 'bg-transparent border-transparent hover:bg-[var(--surface)]/60'
@@ -257,7 +258,7 @@ export const ComingSection: React.FC = () => {
           </div>
 
           <div className="col-span-7 sticky top-28">
-            <div className="w-full min-h-[420px] rounded-[32px] bg-[var(--surface)] border border-[var(--hairline)] p-10 flex items-center justify-center shadow-xs">
+            <div className="w-full min-h-[420px] rounded-[32px] storm-radius-lg bg-[var(--surface)] border border-[var(--hairline)] p-10 flex items-center justify-center shadow-xs">
               {renderIllustration(UPCOMING_FEATURES[activeStepIndex].id)}
             </div>
           </div>
@@ -268,7 +269,7 @@ export const ComingSection: React.FC = () => {
           {UPCOMING_FEATURES.map((feat: UpcomingFeature) => (
             <div
               key={feat.id}
-              className="apple-card-flat p-6 rounded-[24px] flex flex-col gap-6"
+              className="apple-card-flat p-6 rounded-[24px] storm-radius-lg flex flex-col gap-6"
             >
               <div>
                 <span className="text-xs font-semibold text-[var(--brand-text)] uppercase tracking-[0.08em] block mb-1.5">
@@ -282,7 +283,7 @@ export const ComingSection: React.FC = () => {
                 </p>
               </div>
 
-              <div className="p-4 bg-[var(--surface-2)] rounded-2xl border border-[var(--hairline)]">
+              <div className="p-4 bg-[var(--surface-2)] rounded-2xl storm-radius-md border border-[var(--hairline)]">
                 {renderIllustration(feat.id)}
               </div>
             </div>

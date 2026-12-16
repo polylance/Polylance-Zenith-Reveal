@@ -5,7 +5,7 @@ Standalone countdown and migration announcement site for `polylance.codes`.
 ## Overview
 - **Old Domain**: `polylance.codes` (serves only this countdown site)
 - **New Domain**: `polylancezenith.com` (`NEW_ORIGIN`)
-- **Reveal Target**: Thursday, 17 December 2026 at 12:00 AM IST (`2026-12-16T18:30:00Z` UTC)
+- **Reveal Target**: Thursday, 17 December 2026 at 7:30 PM IST (`2026-12-17T14:00:00Z` UTC)
 
 ## Tech Stack
 - React 19 + TypeScript

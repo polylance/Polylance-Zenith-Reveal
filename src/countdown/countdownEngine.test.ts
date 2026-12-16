@@ -135,7 +135,7 @@ describe('CountdownEngine - Offset, Sleep, and Clock Tampering', () => {
   it('correctly adjusts countdown when user device clock is 1 day ahead (simulated offset)', async () => {
     // True server time is Nov 10, 2026 10:00:00 UTC
     const trueServerTimestamp = new Date('2026-11-10T10:00:00Z').getTime();
-    const revealTarget = '2026-12-16T18:30:00Z';
+    const revealTarget = '2026-12-17T14:00:00Z';
     const targetMs = new Date(revealTarget).getTime();
 
     // User's device is set 1 day in the future (Nov 11)
@@ -158,7 +158,6 @@ describe('CountdownEngine - Offset, Sleep, and Clock Tampering', () => {
     await engine.start();
 
     // Expected remaining time is targetMs - trueServerTimestamp, NOT targetMs - deviceTime1DayAhead
-    const expectedRemaining = targetMs - trueServerTimestamp;
     const expectedUnits = computeCountdownUnits(targetMs, trueServerTimestamp);
 
     expect(latestState).not.toBeNull();
@@ -172,7 +171,7 @@ describe('CountdownEngine - Offset, Sleep, and Clock Tampering', () => {
 
   it('correctly adjusts countdown when user device clock is 1 day behind', async () => {
     const trueServerTimestamp = new Date('2026-11-10T10:00:00Z').getTime();
-    const revealTarget = '2026-12-16T18:30:00Z';
+    const revealTarget = '2026-12-17T14:00:00Z';
     const targetMs = new Date(revealTarget).getTime();
 
     // User's device is set 1 day in the past (Nov 9)

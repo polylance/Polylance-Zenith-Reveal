@@ -22,7 +22,7 @@
 ## 4. Rebrand & Reveal Timeline
 - **Rename:** PolyLance → PolyLance Zenith ("New name. Old passion. Higher aim.")
 - **Domain Migration:** `polylance.codes` → `https://polylancezenith.com/`
-- **New UI Launch:** Thursday, 17 December 2026 at 12:00 AM IST (`2026-12-16T18:30:00Z`)
+- **New UI Launch:** Thursday, 17 December 2026 at 7:30 PM IST (`2026-12-17T14:00:00Z`)
 - **Upcoming Interface Improvements:**
   - Cleaner interface (fewer distractions, faster pages)
   - Smarter search (filter jobs by budget, milestones, skills, and escrow status)

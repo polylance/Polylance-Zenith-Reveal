@@ -12,7 +12,7 @@
 - **Protocol Fee:** Flat 5% total (2.5% client + 2.5% freelancer)
 - **Authentication:** Wallet-only sign-in (no email address, phone number, or seed phrase ever collected)
 - **Reputation System:** Soulbound on-chain reputation certificates minted directly to the user's wallet
-- **New Interface Reveal Date:** 17 December 2026 at 12:00 AM IST (16 December 2026 at 18:30 UTC)
+- **New Interface Reveal Date:** 17 December 2026 at 7:30 PM IST (17 December 2026 at 14:00 UTC)
 
 ## Official Links & Social Profiles
 - Website: https://polylancezenith.com/
